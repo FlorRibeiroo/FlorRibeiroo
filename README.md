@@ -1,88 +1,111 @@
+<!-- ✨ Banner com onda nas cores cósmicas (capsule-render) -->
+<img width="100%" src="https://capsule-render.vercel.app/api?type=waving&color=0:7b5cff,50:2552b8,100:c8233a&height=220&section=header&text=Flor%20Ribeiro&fontSize=64&fontColor=ffffff&fontAlignY=38&desc=Andressa%20Laysa%20Queiroz%20Ribeiro&descAlignY=58&animation=fadeIn" alt="Banner Flor Ribeiro"/>
+
 <div align="center">
 
-# Olá, eu sou a Flor Ribeiro 🌺
+<!-- ⌨️ Texto que se digita sozinho (readme-typing-svg) -->
+<a href="https://florribeiroo.github.io/FlorRibeiroo/">
+  <img src="https://readme-typing-svg.demolab.com?font=Poppins&weight=600&size=22&pause=1200&color=FF5A6E&center=true&vCenter=true&width=640&lines=Professora+de+Front-End+na+APONTI+Academy+%F0%9F%92%BB;Mestra+em+Engenharia+Biom%C3%A9dica+%F0%9F%A7%A0;IA+para+o+bem-estar+de+pessoas+idosas+%F0%9F%A4%96;Artista-educadora+do+frevo+%F0%9F%92%83;Ci%C3%AAncia%2C+arte+e+pol%C3%ADtica+para+transformar+realidades+%E2%9C%A8" alt="Texto animado"/>
+</a>
 
-### Andressa Laysa Queiroz Ribeiro
-
-**Professora de Front-End na APONTI Academy (SOFTEX) · Mestra em Engenharia Biomédica · Artista-educadora**
-
-Recife, Pernambuco 🇧🇷
-
-[![Portfólio](https://img.shields.io/badge/Meu_portfólio-C8233A?style=for-the-badge&logo=githubpages&logoColor=white)](https://florribeiroo.github.io/FlorRibeiroo/)
+<!-- 🔗 Botões (shields.io) -->
+[![Portfólio](https://img.shields.io/badge/✨_Meu_portfólio-7b5cff?style=for-the-badge)](https://florribeiroo.github.io/FlorRibeiroo/)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-0077B5?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/andressa-laysa-queiroz-ribeiro-573931217/)
-[![Email](https://img.shields.io/badge/Email-D14836?style=for-the-badge&logo=gmail&logoColor=white)](mailto:andressa.laysa@ufpe.br)
-[![Lattes](https://img.shields.io/badge/Lattes-006EB5?style=for-the-badge&logo=google-scholar&logoColor=white)](http://lattes.cnpq.br/3695824074873024)
+[![Email](https://img.shields.io/badge/Email-c8233a?style=for-the-badge&logo=gmail&logoColor=white)](mailto:andressa.laysa@ufpe.br)
+[![Lattes](https://img.shields.io/badge/Lattes-2552b8?style=for-the-badge&logo=google-scholar&logoColor=white)](http://lattes.cnpq.br/3695824074873024)
+
+<!-- 👀 Contador de visitas (komarev) -->
+![Visitas](https://komarev.com/ghpvc/?username=FlorRibeiroo&label=visitas&color=7b5cff&style=flat)
 
 </div>
 
 ---
 
-## 👋 Sobre mim
+## 🌌 Sobre mim
 
-Ensino programação para quem está começando e acredito que tecnologia se aprende melhor quando conversa com a vida real. Minha trajetória une **tecnologia, saúde e arte**: sou enfermeira, mestra em Engenharia Biomédica (pesquisei inteligência artificial e sinais de EEG para o bem-estar de pessoas idosas) e licencianda em Dança, com trabalho no frevo e na cultura popular.
+```js
+const flor = {
+  base: "Recife, Pernambuco 🇧🇷",
+  hoje: "Professora de Front-End na APONTI Academy (Bolsa Futuro Digital)",
+  formacao: ["Enfermagem · UPE", "Mestrado em Engenharia Biomédica · UFPE", "Licenciatura em Dança · UFPE"],
+  pesquisa: ["IA e sinais de EEG", "bem-estar de pessoas idosas", "juventudes e cultura"],
+  ensino: ["HTML", "CSS", "JavaScript", "TypeScript", "React", "Python"],
+  paixao: "frevo 💃",
+  lema: "Ciência, arte e política são meus instrumentos de mudança.",
+};
+```
 
-> "Ciência, arte e política são meus instrumentos de mudança. Vamos juntos transformar realidades?"
+## 👩‍🏫 Em sala de aula · APONTI Academy
 
----
+- 💻 **Professora da trilha Front-End** da Bolsa Futuro Digital (APONTI PE / SOFTEX): lógica, JavaScript, TypeScript, React e Projeto Integrador
+- 🚀 **Organizadora** do Hackathon *Devs Criam com IA* no REC'n'Play 2026 e palestrante no festival
+- 📚 **Professora conteudista** de trilhas EAD: Python, HTML e CSS, teste de software
+- 🌱 Turmas presenciais de **Front-End** e **IA** a partir de **fevereiro de 2027**
 
-## 👩‍🏫 Na APONTI Academy
+## 🛠️ Tecnologias
 
-**Professora de Front-End · Bolsa Futuro Digital · APONTI PE / SOFTEX** (2025 – atual)
+<!-- Ícones (skillicons.dev): basta listar as siglas separadas por vírgula -->
+<p align="center">
+  <img src="https://skillicons.dev/icons?i=html,css,sass,tailwind,js,ts,react,nextjs,vite&perline=9" alt="Front-End"/><br/>
+  <img src="https://skillicons.dev/icons?i=python,sklearn,tensorflow,git,github,githubactions,vscode,figma,jest&perline=9" alt="Dados, IA e ferramentas"/>
+</p>
 
-- Aulas de **lógica de programação, estruturas de dados, JavaScript e TypeScript** no projeto de Soluções em TI para Inovação em Saúde
-- Professora conteudista de trilhas EAD: **Python básico, HTML e CSS, teste de software** e guia de bootcamp
-- Acompanhamento de turmas, listas de exercícios e foco em **acessibilidade web** e entrada no mercado de trabalho
-- Organizadora do **Hackathon "Devs Criam com IA"** no REC'n'Play 2026 (60 h) e palestrante no festival
+## 📂 Projetos em destaque
 
----
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <h3>✨ <a href="https://florribeiroo.github.io/FlorRibeiroo/">Portfólio cósmico</a></h3>
+      Site feito à mão com HTML, CSS e JavaScript: foto circular com anel que gira, forma fluida e céu estrelado em <code>canvas</code>.
+    </td>
+    <td width="50%" valign="top">
+      <h3>🛠️ <a href="tutorial/">Tutorial: portfólio no VS Code</a></h3>
+      12 passos para construir um portfólio em sala de aula, do primeiro <code>index.html</code> à publicação no GitHub Pages.
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <h3>🧠 IA para o bem-estar de pessoas idosas</h3>
+      Redes CNN e LSTM em Python para reconhecer emoções em sinais de EEG. Trabalho premiado no 29º Congresso Nacional de Pós-Graduandos.
+    </td>
+    <td width="50%" valign="top">
+      <h3>💃 Frever na Terceira Idade</h3>
+      Aulas de frevo para mulheres de 60 a 87 anos no COMPAZ Ibura, com foco em autoestima, memória e autonomia.
+    </td>
+  </tr>
+</table>
 
-## 🛠️ Tecnologias que ensino e uso
+## 📊 Estatísticas
 
-**Front-End**
-
-![HTML](https://img.shields.io/badge/HTML5-E34F26?style=flat&logo=html5&logoColor=white)
-![CSS](https://img.shields.io/badge/CSS3-1572B6?style=flat&logo=css3&logoColor=white)
-![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat&logo=javascript&logoColor=black)
-![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat&logo=typescript&logoColor=white)
-![React](https://img.shields.io/badge/React-20232A?style=flat&logo=react&logoColor=61DAFB)
-![Next.js](https://img.shields.io/badge/Next.js-000000?style=flat&logo=next.js&logoColor=white)
-
-**Dados e IA**
-
-![Python](https://img.shields.io/badge/Python-3776AB?style=flat&logo=python&logoColor=white)
-![REDCap](https://img.shields.io/badge/REDCap-gestão_de_dados-8B0000?style=flat)
-
-**Qualidade e ferramentas**
-
-![Git](https://img.shields.io/badge/Git-F05032?style=flat&logo=git&logoColor=white)
-![GitHub Actions](https://img.shields.io/badge/GitHub_Actions-2088FF?style=flat&logo=github-actions&logoColor=white)
-![Jest](https://img.shields.io/badge/Jest-C21325?style=flat&logo=jest&logoColor=white)
-![Cypress](https://img.shields.io/badge/Cypress-17202C?style=flat&logo=cypress&logoColor=white)
-
----
-
-## 🔬 Pesquisa e outras atuações
-
-- **Inteligência artificial e saúde:** redes neurais (CNN e LSTM) para reconhecer emoções em sinais de EEG de pessoas idosas. Trabalho premiado na Mostra Científica do 29º Congresso Nacional de Pós-Graduandos (2024). Bolsista do CNPq no INCT CEIS.
-- **Cultura e educação:** pesquisa com juventudes e escolas públicas no CEMJ (projetos com o Ministério da Cultura) e o projeto *Frever na Terceira Idade*, com aulas de frevo para mulheres idosas.
-- **Ciência e juventudes:** coordenação das Mostras Científicas da ANPG e da Bienal da UNE; assessoria à UBES.
-- **Arte-educação:** artista-educadora na Prefeitura do Recife.
-
----
-
-## 📂 Portfólio
-
-- 🌐 **Site:** [florribeiroo.github.io/FlorRibeiroo](https://florribeiroo.github.io/FlorRibeiroo/), feito à mão com HTML, CSS e JavaScript, com céu estrelado animado ✨
-- 🛠️ **Tutorial para a sala de aula:** [crie seu portfólio do zero no VS Code](tutorial/), em 12 passos, do primeiro `index.html` aos efeitos cósmicos
-- 📄 **PDF:** [Portfolio_Andressa_Ribeiro.pdf](Portfolio_Andressa_Ribeiro.pdf)
-- 📜 93 certificados (2011–2026) organizados em 8 eixos de atuação
-
----
-
+<!-- Cartões gerados automaticamente a partir da atividade pública no GitHub -->
 <div align="center">
-
-📫 **Disponível para** aulas, cursos, palestras, consultorias e projetos em tecnologia, saúde e cultura.
-
-[andressa.laysa@ufpe.br](mailto:andressa.laysa@ufpe.br)
-
+  <img height="165" src="https://github-readme-stats.vercel.app/api?username=FlorRibeiroo&show_icons=true&theme=radical&hide_border=true&bg_color=12142a&title_color=ff5a6e&icon_color=f5c23a&text_color=eeeff7&locale=pt-br" alt="Estatísticas"/>
+  <img height="165" src="https://github-readme-stats.vercel.app/api/top-langs/?username=FlorRibeiroo&layout=compact&theme=radical&hide_border=true&bg_color=12142a&title_color=ff5a6e&text_color=eeeff7&locale=pt-br" alt="Linguagens mais usadas"/>
+  <br/>
+  <img src="https://streak-stats.demolab.com?user=FlorRibeiroo&theme=radical&hide_border=true&background=12142a&ring=7b5cff&fire=ff5a6e&currStreakLabel=f5c23a&locale=pt_br" alt="Sequência de contribuições"/>
 </div>
+
+---
+
+<details>
+<summary><b>🔍 Como este README foi feito (clique para abrir)</b></summary>
+
+<br/>
+
+Este perfil é um **README especial**: quando um repositório tem **o mesmo nome do usuário** (aqui, `FlorRibeiroo/FlorRibeiroo`), o GitHub mostra o `README.md` dele na página do perfil. Tudo é escrito em **Markdown** com um pouco de **HTML**.
+
+| Recurso | Como funciona | Onde mudar |
+|---|---|---|
+| **Banner com onda** | Imagem gerada pelo [capsule-render](https://github.com/kyechan99/capsule-render) a partir da URL: `type=waving` (onda), `color=0:7b5cff,100:c8233a` (gradiente), `text=` (título) | Troque as cores e o texto na URL |
+| **Texto que se digita** | O [readme-typing-svg](https://github.com/DenverCoder1/readme-typing-svg) cria um SVG animado. Cada frase vai em `lines=`, separada por `;`, com `+` no lugar dos espaços | Edite as frases em `lines=` |
+| **Botões coloridos** | Badges do [shields.io](https://shields.io): `badge/TEXTO-COR`, com `logo=` para o ícone | Troque o texto, a cor e o link |
+| **Contador de visitas** | O [komarev](https://github.com/antonkomarov/github-profile-views-counter) soma 1 a cada visita | `label=` muda o texto |
+| **Bloco de código "Sobre mim"** | Três crases seguidas de `js` criam um bloco com as cores do JavaScript | Edite o objeto como se fosse código |
+| **Ícones de tecnologias** | O [skillicons.dev](https://skillicons.dev) desenha os ícones das siglas em `i=` | Acrescente ou tire siglas |
+| **Cards de projetos** | Uma `<table>` HTML com duas colunas | Copie um `<td>` para criar outro card |
+| **Estatísticas** | [github-readme-stats](https://github.com/anuraghazra/github-readme-stats) e [streak-stats](https://github.com/DenverCoder1/github-readme-streak-stats) leem a atividade pública | `theme=` muda o tema (ex.: `tokyonight`, `dracula`) |
+| **Esta caixa que abre e fecha** | `<details>` e `<summary>` são tags HTML de "sanfona" | Qualquer lugar do README |
+
+</details>
+
+<img width="100%" src="https://capsule-render.vercel.app/api?type=waving&color=0:c8233a,50:2552b8,100:7b5cff&height=120&section=footer" alt=""/>
