@@ -72,7 +72,8 @@ Ensino programação para quem está começando e acredito que tecnologia se apr
 
 ## 📂 Portfólio
 
-- 🌐 **Site:** [florribeiroo.github.io/FlorRibeiroo](https://florribeiroo.github.io/FlorRibeiroo/)
+- 🌐 **Site:** [florribeiroo.github.io/FlorRibeiroo](https://florribeiroo.github.io/FlorRibeiroo/), feito à mão com HTML, CSS e JavaScript, com céu estrelado animado ✨
+- 🛠️ **Tutorial para a sala de aula:** [crie seu portfólio do zero no VS Code](tutorial/), em 12 passos, do primeiro `index.html` aos efeitos cósmicos
 - 📄 **PDF:** [Portfolio_Andressa_Ribeiro.pdf](Portfolio_Andressa_Ribeiro.pdf)
 - 📜 93 certificados (2011–2026) organizados em 8 eixos de atuação
 

@@ -1,0 +1,470 @@
+/* =========================================================
+   1. VARIÁVEIS: as cores e fontes ficam guardadas aqui.
+   Trocou aqui, muda no site inteiro!
+   ========================================================= */
+:root {
+  --vermelho: #c8233a;   /* cores da sombrinha de frevo */
+  --amarelo: #e9a800;
+  --verde: #16875f;
+  --azul: #2552b8;
+
+  --fundo: #ffffff;
+  --fundo-suave: #f3f4f8;
+  --texto: #181b33;
+  --texto-suave: #565b78;
+
+  --fonte-titulo: "Poppins", sans-serif;
+  --fonte-texto: "Inter", sans-serif;
+}
+
+/* Tema escuro: o JavaScript coloca a classe "escuro" no <body> */
+body.escuro {
+  --fundo: #12142a;
+  --fundo-suave: #1c1f3a;
+  --texto: #eeeff7;
+  --texto-suave: #a9adc8;
+  --vermelho: #ff5a6e;
+}
+
+/* =========================================================
+   2. RESET: tira margens que o navegador coloca sozinho
+   ========================================================= */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box; /* a borda e o padding entram no tamanho da caixa */
+}
+
+html {
+  scroll-behavior: smooth; /* rolagem suave ao clicar no menu */
+}
+
+body {
+  font-family: var(--fonte-texto);
+  background: var(--fundo);
+  color: var(--texto);
+  line-height: 1.6;
+  transition: background 0.3s, color 0.3s;
+}
+
+img {
+  max-width: 100%; /* a imagem nunca passa do tamanho da tela */
+  display: block;
+}
+
+h1, h2, h3 {
+  font-family: var(--fonte-titulo);
+  line-height: 1.2;
+}
+
+h2 {
+  font-size: 2rem;
+  margin-bottom: 1.5rem;
+}
+
+/* Cada seção ocupa no máximo 1100px e fica centralizada */
+section {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 4rem 1.5rem;
+}
+
+section p + p {
+  margin-top: 1rem;
+}
+
+/* Link "pular para o conteúdo": só aparece com o foco do teclado */
+.pular {
+  position: absolute;
+  left: -999px;
+}
+.pular:focus {
+  left: 1rem;
+  top: 1rem;
+  background: var(--texto);
+  color: var(--fundo);
+  padding: 0.5rem 1rem;
+  z-index: 10;
+}
+
+/* =========================================================
+   3. CABEÇALHO com FLEXBOX
+   ========================================================= */
+.cabecalho {
+  display: flex;                    /* coloca os filhos lado a lado */
+  justify-content: space-between;   /* logo na esquerda, menu na direita */
+  align-items: center;              /* centraliza na vertical */
+  padding: 1rem 1.5rem;
+  position: sticky;                 /* fica grudado no topo ao rolar */
+  top: 0;
+  background: var(--fundo);
+  z-index: 5;
+}
+
+.logo {
+  font-family: var(--fonte-titulo);
+  font-size: 1.6rem;
+  font-weight: 800;
+  color: var(--texto);
+  text-decoration: none;
+}
+.logo span {
+  color: var(--vermelho);
+}
+
+.menu {
+  display: flex;
+  gap: 1.5rem;
+  align-items: center;
+}
+
+.menu a {
+  color: var(--texto);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.menu a:hover {
+  color: var(--vermelho);
+}
+
+.menu-botao,
+.tema-botao {
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  cursor: pointer;
+  color: var(--texto);
+}
+
+.menu-botao {
+  display: none; /* só aparece no celular (veja a parte 7) */
+}
+
+/* Faixa da sombrinha: GRID com 4 colunas iguais */
+.sombrinha {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  height: 8px;
+}
+.sombrinha i:nth-child(1) { background: var(--vermelho); }
+.sombrinha i:nth-child(2) { background: var(--amarelo); }
+.sombrinha i:nth-child(3) { background: var(--verde); }
+.sombrinha i:nth-child(4) { background: var(--azul); }
+
+/* =========================================================
+   4. HERO (primeira dobra)
+   ========================================================= */
+.hero {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr; /* texto maior que a foto */
+  gap: 3rem;
+  align-items: center;
+}
+
+.hero h1 {
+  font-size: 3rem;
+  margin: 0.5rem 0 1rem;
+}
+
+.destaque {
+  color: var(--vermelho);
+}
+
+.subtitulo {
+  font-size: 1.2rem;
+  color: var(--texto-suave);
+}
+
+/* =========================================================
+   4.1 FOTO CIRCULAR, FORMA FLUIDA E ANEL QUE GIRA
+   ========================================================= */
+.foto-orbita {
+  position: relative;     /* os filhos "absolute" se posicionam em relação a ela */
+  width: min(380px, 80vw);
+  aspect-ratio: 1;        /* largura = altura: um quadrado perfeito */
+  margin: 0 auto;
+}
+
+.hero-foto {
+  position: absolute;
+  inset: 8%;              /* afasta 8% de cada lado para o anel aparecer */
+  width: 84%;
+  height: 84%;
+  border-radius: 50%;     /* 50% transforma o quadrado em CÍRCULO */
+  object-fit: cover;      /* a foto preenche o círculo sem esticar */
+  z-index: 2;
+}
+
+/* Anel colorido: um gradiente "cônico" (como uma pizza de cores) que gira */
+.anel {
+  position: absolute;
+  inset: 3%;
+  border-radius: 50%;
+  background: conic-gradient(var(--vermelho), var(--amarelo), var(--verde), var(--azul), var(--vermelho));
+  animation: girar 12s linear infinite;
+  z-index: 1;
+}
+
+/* Forma fluida: border-radius com 8 valores cria uma "bolha" irregular.
+   A animação troca esses valores e a forma parece líquida.
+   Gerador de formas: https://9elements.github.io/fancy-border-radius/ */
+.forma-fluida {
+  position: absolute;
+  inset: -6%;
+  background: linear-gradient(135deg, #7b5cff, var(--azul), var(--vermelho));
+  opacity: 0.35;
+  filter: blur(8px);
+  border-radius: 42% 58% 70% 30% / 45% 45% 55% 55%;
+  animation: fluir 9s ease-in-out infinite alternate;
+}
+
+/* Planetinha que dá a volta na foto */
+.planeta {
+  position: absolute;
+  inset: 0;
+  animation: girar 8s linear infinite;
+  z-index: 3;
+}
+.planeta::before {          /* ::before cria um elemento "de mentirinha" pelo CSS */
+  content: "";
+  position: absolute;
+  top: 2%;
+  left: 50%;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, #fff, var(--amarelo));
+  box-shadow: 0 0 18px var(--amarelo); /* brilho */
+}
+
+/* @keyframes: o "roteiro" de uma animação, do início (from) ao fim (to) */
+@keyframes girar {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes fluir {
+  0%   { border-radius: 42% 58% 70% 30% / 45% 45% 55% 55%; transform: rotate(0deg); }
+  50%  { border-radius: 70% 30% 46% 54% / 30% 39% 61% 70%; }
+  100% { border-radius: 30% 70% 38% 62% / 63% 38% 62% 37%; transform: rotate(25deg); }
+}
+
+/* =========================================================
+   4.2 FUNDO CÓSMICO: estrelas (canvas) e bolhas de luz
+   ========================================================= */
+#ceu {
+  position: fixed;   /* fica parado atrás de tudo enquanto a página rola */
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;       /* número negativo = vai para trás */
+}
+
+.orbe {
+  position: fixed;
+  border-radius: 50%;
+  filter: blur(60px);           /* desfoca bastante: vira uma "nuvem" de luz */
+  opacity: 0.25;
+  z-index: -1;
+  animation: flutuar 18s ease-in-out infinite alternate;
+}
+.orbe-1 { width: 320px; height: 320px; background: #7b5cff; top: 10%; left: -80px; }
+.orbe-2 { width: 260px; height: 260px; background: var(--vermelho); bottom: 5%; right: -60px; animation-delay: -6s; }
+.orbe-3 { width: 200px; height: 200px; background: var(--amarelo); top: 55%; left: 40%; animation-delay: -12s; }
+
+@keyframes flutuar {
+  from { transform: translate(0, 0) scale(1); }
+  to   { transform: translate(60px, -40px) scale(1.15); }
+}
+
+/* =========================================================
+   4.3 REVELAR AO ROLAR: o JavaScript coloca a classe "visivel"
+   ========================================================= */
+.revelar {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+.revelar.visivel {
+  opacity: 1;
+  transform: none;
+}
+
+/* Respeito a quem sente enjoo com movimento:
+   se a pessoa pediu "menos movimento" no sistema, desligamos as animações */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  .revelar { opacity: 1; transform: none; }
+}
+
+.etiqueta {
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--texto-suave);
+}
+
+/* =========================================================
+   5. BOTÕES
+   ========================================================= */
+.botoes {
+  display: flex;
+  flex-wrap: wrap; /* se não couber, os botões descem */
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+.botao {
+  display: inline-block;
+  padding: 0.8rem 1.6rem;
+  border-radius: 999px;
+  background: var(--vermelho);
+  color: #fff;
+  text-decoration: none;
+  font-weight: 600;
+  border: 2px solid var(--vermelho);
+  transition: transform 0.2s;
+}
+
+.botao:hover {
+  transform: translateY(-3px); /* sobe um pouquinho ao passar o mouse */
+}
+
+.botao-contorno {
+  background: transparent;
+  color: var(--vermelho);
+}
+
+/* =========================================================
+   6. NÚMEROS, CARDS, PROJETOS E LINHA DO TEMPO
+   ========================================================= */
+.numeros {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+  padding-top: 0;
+  text-align: center;
+}
+
+.numeros strong {
+  display: block;
+  font-family: var(--fonte-titulo);
+  font-size: 2rem;
+  color: var(--vermelho);
+}
+
+.numeros span {
+  color: var(--texto-suave);
+}
+
+/* auto-fit + minmax: o grid decide sozinho quantas colunas cabem */
+.cards,
+.projetos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 1.5rem;
+}
+
+.card,
+.projeto {
+  background: color-mix(in srgb, var(--fundo-suave) 85%, transparent); /* fundo levemente transparente */
+  backdrop-filter: blur(6px);  /* efeito "vidro fosco" */
+  padding: 1.5rem;
+  border-radius: 12px;
+  border-top: 5px solid var(--azul);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.card:hover,
+.projeto:hover {
+  transform: translateY(-6px) scale(1.02);
+  box-shadow: 0 12px 30px rgba(123, 92, 255, 0.25); /* brilho roxo "cósmico" */
+}
+
+.card:nth-child(2) { border-color: var(--verde); }
+.card:nth-child(3) { border-color: var(--vermelho); }
+.card:nth-child(4) { border-color: var(--amarelo); }
+
+.icone {
+  font-size: 2rem;
+}
+
+.card h3,
+.projeto h3 {
+  margin: 0.5rem 0;
+}
+
+.linha-do-tempo {
+  list-style: none;
+  border-left: 4px solid var(--amarelo);
+  padding-left: 1.5rem;
+}
+
+.linha-do-tempo li {
+  margin-bottom: 1rem;
+}
+
+.linha-do-tempo span {
+  font-weight: 600;
+  color: var(--vermelho);
+  margin-right: 0.5rem;
+}
+
+.contato {
+  text-align: center;
+}
+.contato .botoes {
+  justify-content: center;
+}
+
+.rodape {
+  text-align: center;
+  padding: 2rem;
+  background: var(--fundo-suave);
+  color: var(--texto-suave);
+}
+
+/* =========================================================
+   7. RESPONSIVIDADE: regras que valem só em telas pequenas
+   ========================================================= */
+@media (max-width: 768px) {
+  .hero {
+    grid-template-columns: 1fr; /* uma coluna só */
+  }
+
+  .hero h1 {
+    font-size: 2.2rem;
+  }
+
+  .foto-orbita {
+    grid-row: 1; /* a foto sobe para antes do texto */
+    width: min(280px, 75vw);
+  }
+
+  .numeros {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .menu-botao {
+    display: block; /* aparece o ☰ */
+  }
+
+  .menu {
+    display: none; /* o menu some... */
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    background: var(--fundo);
+    padding: 1.5rem;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+  }
+
+  .menu.aberto {
+    display: flex; /* ...e volta quando o JavaScript coloca a classe "aberto" */
+  }
+}
