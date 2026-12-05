@@ -19,6 +19,19 @@
 
 </div>
 
+> [!TIP]
+> 🚀 **Meu portfólio está no ar!** Feito à mão com HTML, CSS e JavaScript, com foto circular, formas fluidas e céu estrelado.
+> 👉 **[florribeiroo.github.io/FlorRibeiroo](https://florribeiroo.github.io/FlorRibeiroo/)**
+
+## 📣 Novidades e em andamento
+
+| Quando | O quê |
+|---|---|
+| **dez/2026** | ✨ Portfólio publicado no GitHub Pages e tutorial de 12 passos para criar o seu no VS Code ([ver tutorial](tutorial/)) |
+| **dez/2026 – jan/2027** | 🧑‍💻 Bootcamp de preparação das turmas |
+| **fev/2027** | 🌱 Início das trilhas presenciais de **Front-End** e **Inteligência Artificial** da APONTI Academy (Bolsa Futuro Digital) |
+| **fev – set/2027** | 📚 Três módulos por trilha, com Projeto Integrador e DemoDay no fim |
+
 ---
 
 ## 🌌 Sobre mim
