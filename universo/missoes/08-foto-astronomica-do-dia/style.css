@@ -1,0 +1,44 @@
+/* Missão 08 · estilos */
+.apod {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 0 1.5rem 3rem;
+  display: grid;
+  gap: 1.5rem;
+}
+.busca { padding: 2rem; text-align: center; }
+.busca h1 { font-size: clamp(1.5rem, 4vw, 2.3rem); }
+.busca p { color: var(--texto-suave); margin: 0.5rem 0 1rem; }
+.linha { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.8rem; }
+.linha input {
+  padding: 0.7rem 1rem;
+  border-radius: 999px;
+  border: 1px solid var(--borda);
+  background: rgba(0, 0, 0, 0.3);
+  color: var(--texto);
+  font: inherit;
+  color-scheme: dark; /* calendário do navegador no modo escuro */
+}
+.secundario { background: transparent; color: var(--texto); border: 1px solid var(--borda); }
+
+.resultado { padding: 1.5rem; overflow: hidden; }
+.resultado img, .resultado iframe {
+  width: 100%;
+  border-radius: 16px;
+  display: block;
+}
+.resultado iframe { aspect-ratio: 16 / 9; border: 0; }
+.resultado h2 { font-size: 1.5rem; margin: 1.2rem 0 0.3rem; }
+.meta { color: var(--laranja); font-size: 0.85rem; }
+.texto { margin-top: 0.8rem; color: var(--texto-suave); }
+.estado { text-align: center; color: var(--texto-suave); padding: 2rem 0; }
+
+/* Esqueleto de carregamento: um brilho que passa da esquerda para a direita */
+.carregando {
+  height: 320px;
+  border-radius: 16px;
+  background: linear-gradient(90deg, #ffffff0d 25%, #ffffff22 50%, #ffffff0d 75%);
+  background-size: 200% 100%;
+  animation: brilho 1.2s linear infinite;
+}
+@keyframes brilho { to { background-position: -200% 0; } }

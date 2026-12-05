@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<!-- MISSÕES ESPACIAIS · página principal
+     Os cartões são gerados pelo JavaScript a partir de um array:
+     para criar a Missão 09, basta acrescentar um objeto na lista! -->
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Missões Espaciais: desafios semanais de HTML, CSS e JavaScript com tema cósmico, criados por Flor Ribeiro para as turmas de Front-End.">
+  <title>Missões Espaciais · Flor Ribeiro</title>
+  <link rel="stylesheet" href="comum.css">
+  <style>
+    .cabeca { text-align: center; padding: 2rem 1.5rem 1rem; max-width: 760px; margin: 0 auto; }
+    .cabeca h1 { font-size: clamp(2.2rem, 7vw, 4rem); letter-spacing: -0.02em; }
+    .cabeca h1 span {
+      background: linear-gradient(90deg, var(--ciano), var(--lilas), var(--rosa), var(--laranja));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .cabeca p { color: var(--texto-suave); margin-top: 0.8rem; }
+
+    /* Linha do tempo: uma "rota" vertical ligando as missões */
+    .rota {
+      list-style: none;
+      max-width: 820px;
+      margin: 2rem auto 4rem;
+      padding: 0 1.5rem;
+      display: grid;
+      gap: 1.2rem;
+      position: relative;
+    }
+    .rota::before {
+      content: "";
+      position: absolute;
+      left: calc(1.5rem + 32px);
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: linear-gradient(var(--ciano), var(--lilas), var(--rosa), var(--laranja));
+      opacity: 0.5;
+    }
+    .missao {
+      position: relative;
+      display: grid;
+      grid-template-columns: 66px 1fr;
+      gap: 1.2rem;
+      align-items: start;
+    }
+    .numero {
+      width: 66px;
+      height: 66px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font: 800 1.3rem var(--fonte-titulo);
+      background: radial-gradient(circle at 30% 30%, #fff6, var(--cor) 60%, #0008);
+      box-shadow: 0 0 22px var(--cor);
+      color: #fff;
+      text-shadow: 0 1px 4px #0008;
+    }
+    .conteudo { padding: 1.3rem 1.5rem; }
+    .conteudo .etiqueta { font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--laranja); }
+    .conteudo h2 { font-size: 1.3rem; margin: 0.2rem 0 0.4rem; }
+    .conteudo p { color: var(--texto-suave); font-size: 0.95rem; }
+    .chips { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0.8rem 0; list-style: none; }
+    .chips li { font-size: 0.75rem; padding: 0.15rem 0.6rem; border-radius: 999px; border: 1px solid var(--borda); }
+    .links { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+    .links a { font-size: 0.9rem; padding: 0.5rem 1.1rem; }
+    .contorno { background: transparent; color: var(--texto); border: 1px solid var(--borda); }
+    footer { text-align: center; color: var(--texto-suave); font-size: 0.85rem; padding-bottom: 2rem; }
+  </style>
+</head>
+<body>
+  <header class="barra-missao">
+    <a href="../">← Universo</a>
+    <span>Front-End com a Flor 💜</span>
+  </header>
+
+  <section class="cabeca">
+    <p class="etiqueta" style="color:var(--laranja);letter-spacing:.12em;text-transform:uppercase;font-size:.8rem">8 semanas · HTML → CSS → JavaScript → API</p>
+    <h1>Missões <span>Espaciais</span></h1>
+    <p>Desafios semanais de Front-End com tema cósmico. Cada missão tem um enunciado com passo a passo e critérios de avaliação, e uma demonstração para você ver aonde chegar.</p>
+  </section>
+
+  <ol class="rota" id="rota"></ol>
+
+  <footer>
+    <p>Criado por <a href="../../">Flor Ribeiro</a>, professora de Front-End · Use, adapte e compartilhe citando a fonte.</p>
+  </footer>
+
+  <script>
+    // Endereço do repositório, para o link "Enunciado" abrir o README no GitHub
+    const REPO = "https://github.com/FlorRibeiroo/FlorRibeiroo/tree/main/universo/missoes/";
+
+    // Cada objeto vira um cartão. Para criar uma missão nova, é só acrescentar aqui.
+    const MISSOES = [
+      { pasta: "01-cartao-de-embarque", titulo: "Cartão de Embarque", cor: "#5ee7ff",
+        resumo: "Monte o formulário de embarque da Estação Orbital Recife.",
+        temas: ["HTML semântico", "formulários", "label", "acessibilidade"] },
+      { pasta: "02-ceu-estrelado", titulo: "Céu Estrelado em CSS puro", cor: "#8fb8ff",
+        resumo: "Um céu com estrelas, lua e estrelas cadentes sem imagem nem JavaScript.",
+        temas: ["box-shadow", "degradês", "@keyframes"] },
+      { pasta: "03-planeta-com-aneis", titulo: "Planeta com Anéis", cor: "#b18cff",
+        resumo: "Desenhe Saturno e um mini sistema solar girando, só com CSS.",
+        temas: ["border-radius", "::before / ::after", "transform"] },
+      { pasta: "04-painel-da-nave", titulo: "Painel da Nave", cor: "#d58cff",
+        resumo: "Painel de controle responsivo com radar animado.",
+        temas: ["CSS Grid", "Flexbox", "media queries", "mobile first"] },
+      { pasta: "05-contagem-regressiva", titulo: "Contagem Regressiva", cor: "#ff5a8a",
+        resumo: "Programe a base de lançamento e faça o foguete decolar.",
+        temas: ["DOM", "eventos", "setInterval", "classList"] },
+      { pasta: "06-peso-nos-planetas", titulo: "Seu Peso em Outros Planetas", cor: "#ff7a5a",
+        resumo: "Calculadora de gravidade com um cartão para cada planeta.",
+        temas: ["arrays de objetos", "map()", "funções", "template strings"] },
+      { pasta: "07-quiz-do-sistema-solar", titulo: "Quiz do Sistema Solar", cor: "#ffb347",
+        resumo: "Quiz com pontos, barra de progresso e recorde salvo no navegador.",
+        temas: ["estado", "createElement", "localStorage"] },
+      { pasta: "08-foto-astronomica-do-dia", titulo: "Foto Astronômica do Dia", cor: "#ffd166",
+        resumo: "Consuma a API da NASA e mostre a foto do universo de qualquer dia.",
+        temas: ["fetch", "async/await", "JSON", "try/catch"] },
+    ];
+
+    const rota = document.querySelector("#rota");
+    MISSOES.forEach((missao, i) => {
+      const numero = String(i + 1).padStart(2, "0"); // 1 → "01"
+      rota.insertAdjacentHTML("beforeend", `
+        <li class="missao">
+          <span class="numero" style="--cor:${missao.cor}" aria-hidden="true">${numero}</span>
+          <article class="conteudo vidro">
+            <p class="etiqueta">Semana ${i + 1}</p>
+            <h2>Missão ${numero} · ${missao.titulo}</h2>
+            <p>${missao.resumo}</p>
+            <ul class="chips">${missao.temas.map((t) => `<li>${t}</li>`).join("")}</ul>
+            <div class="links">
+              <a class="botao" href="${missao.pasta}/">Ver demonstração</a>
+              <a class="botao contorno" href="${REPO}${missao.pasta}" target="_blank" rel="noopener">Enunciado</a>
+            </div>
+          </article>
+        </li>`);
+    });
+  </script>
+</body>
+</html>

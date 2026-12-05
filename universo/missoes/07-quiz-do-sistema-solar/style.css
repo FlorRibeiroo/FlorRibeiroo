@@ -1,0 +1,50 @@
+/* Missão 07 · estilos */
+.quiz {
+  width: min(640px, calc(100% - 2rem));
+  margin: 1rem auto 3rem;
+  padding: 2rem;
+}
+.topo-quiz {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  color: var(--texto-suave);
+  font-size: 0.9rem;
+}
+.barra {
+  height: 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+  margin: 0.6rem 0 1.6rem;
+  overflow: hidden;
+}
+.barra span {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: linear-gradient(90deg, var(--ciano), var(--lilas), var(--rosa));
+  transition: width 0.4s ease;
+}
+.quiz h1 { font-size: clamp(1.3rem, 3.5vw, 1.8rem); margin-bottom: 1.2rem; }
+
+.opcoes { display: grid; gap: 0.7rem; }
+.opcao {
+  padding: 0.9rem 1.2rem;
+  border-radius: 16px;
+  border: 1px solid var(--borda);
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--texto);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.2s;
+}
+.opcao:hover:not(:disabled) { background: rgba(255, 255, 255, 0.12); transform: translateX(4px); }
+.opcao:disabled { cursor: default; }
+.opcao.certa  { background: rgba(61, 220, 132, 0.25); border-color: #3ddc84; }
+.opcao.errada { background: rgba(255, 90, 110, 0.25); border-color: #ff5a6e; }
+
+.explicacao { min-height: 1.6em; margin: 1.2rem 0; color: var(--texto-suave); }
+.final { text-align: center; }
+.final .grande { font: 800 4rem var(--fonte-titulo); color: var(--laranja); }

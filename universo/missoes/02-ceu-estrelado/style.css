@@ -1,0 +1,126 @@
+/* =========================================================
+   Missão 02 · Céu estrelado
+   TRUQUE PRINCIPAL: box-shadow aceita uma LISTA de sombras
+   separadas por vírgula. Cada sombra é uma estrela!
+   Formato: deslocamento-x deslocamento-y cor
+   ========================================================= */
+
+body {
+  overflow: hidden;
+  /* Céu: escuro em cima, roxinho no horizonte */
+  background: linear-gradient(to bottom, #020312 0%, #0b0b2b 55%, #2a1446 100%);
+}
+
+.estrelas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  border-radius: 50%;
+  background: transparent;
+}
+
+.pequenas {
+  width: 1px;
+  height: 1px;
+  box-shadow:
+    25vw 12vh #fff, 70vw 8vh #fff, 12vw 40vh #fff, 88vw 30vh #fff, 45vw 22vh #fff,
+    33vw 65vh #fff, 60vw 75vh #fff, 5vw 85vh #fff, 92vw 70vh #fff, 50vw 50vh #fff,
+    18vw 5vh #fff, 80vw 15vh #fff, 38vw 35vh #fff, 66vw 45vh #fff, 8vw 60vh #fff,
+    75vw 90vh #fff, 22vw 78vh #fff, 55vw 10vh #fff, 97vw 50vh #fff, 42vw 88vh #fff,
+    3vw 20vh #fff, 85vw 55vh #fff, 28vw 52vh #fff, 63vw 28vh #fff, 15vw 95vh #fff;
+  animation: piscar 3s ease-in-out infinite alternate;
+}
+
+.medias {
+  width: 2px;
+  height: 2px;
+  box-shadow:
+    10vw 15vh #cfe8ff, 58vw 18vh #ffe9c4, 82vw 42vh #cfe8ff, 30vw 82vh #fff,
+    48vw 62vh #ffe9c4, 72vw 6vh #fff, 20vw 30vh #cfe8ff, 90vw 85vh #fff,
+    6vw 72vh #ffe9c4, 40vw 4vh #cfe8ff, 68vw 58vh #fff, 52vw 36vh #fff;
+  animation: piscar 4.5s ease-in-out infinite alternate-reverse;
+}
+
+.grandes {
+  width: 3px;
+  height: 3px;
+  box-shadow:
+    35vw 25vh #fff, 78vw 25vh #ffd9a0, 15vw 55vh #b8d8ff, 62vw 85vh #fff, 88vw 12vh #b8d8ff;
+  /* filter: drop-shadow cria um brilho em volta das estrelas */
+  filter: drop-shadow(0 0 4px #fff);
+  animation: piscar 6s ease-in-out infinite alternate;
+}
+
+/* @keyframes = a "coreografia" da animação: de onde sai e onde chega */
+@keyframes piscar {
+  from { opacity: 0.35; }
+  to   { opacity: 1; }
+}
+
+/* Lua crescente: o "segredo" é o box-shadow INSET deslocado.
+   A sombra clara aparece só de um lado e o resto fica transparente. */
+.lua {
+  position: fixed;
+  top: 12vh;
+  right: 12vw;
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  box-shadow: inset -18px 10px 0 0 #fff4d6;
+  filter: drop-shadow(0 0 18px #fff4d688);
+  transform: rotate(-20deg);
+}
+
+/* Nebulosa: um degradê radial bem desfocado com filter: blur */
+.nebulosa {
+  position: fixed;
+  left: 5vw;
+  bottom: 5vh;
+  width: 45vw;
+  height: 35vh;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(177, 140, 255, 0.35), rgba(255, 90, 138, 0.15) 50%, transparent 70%);
+  filter: blur(30px);
+  animation: respirar 8s ease-in-out infinite alternate;
+}
+@keyframes respirar {
+  to { transform: scale(1.15); opacity: 0.7; }
+}
+
+/* Estrela cadente: uma linha fininha com degradê que atravessa a tela */
+.cadente {
+  position: fixed;
+  width: 140px;
+  height: 2px;
+  background: linear-gradient(90deg, #fff, transparent);
+  border-radius: 999px;
+  opacity: 0;
+  transform: rotate(-25deg);
+  animation: cair 7s linear infinite;
+}
+.c1 { top: 10vh; left: 70vw; animation-delay: 1s; }
+.c2 { top: 30vh; left: 95vw; animation-delay: 4s; }
+.c3 { top: 5vh;  left: 40vw; animation-delay: 6s; }
+
+@keyframes cair {
+  0%   { opacity: 0; transform: rotate(-25deg) translateX(0); }
+  2%   { opacity: 1; }
+  12%  { opacity: 0; transform: rotate(-25deg) translateX(-45vw); }
+  100% { opacity: 0; transform: rotate(-25deg) translateX(-45vw); }
+}
+
+/* Texto centralizado com Grid */
+.centro {
+  position: relative;
+  min-height: 75vh;
+  display: grid;
+  place-content: center;
+  text-align: center;
+  padding: 1.5rem;
+}
+.centro h1 {
+  font-size: clamp(2.5rem, 8vw, 5.5rem); /* tamanho que se adapta à tela */
+  letter-spacing: -0.02em;
+}
+.centro h1 span { color: var(--laranja); }
+.centro p { color: var(--texto-suave); }

@@ -1,0 +1,105 @@
+/* =========================================================
+   MISSÕES ESPACIAIS · estilos em comum
+   Todas as páginas de demonstração usam este arquivo.
+   Cada missão tem também os seus estilos próprios.
+   ========================================================= */
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@600;800&family=Inter:wght@400;600&display=swap");
+
+:root {
+  --fundo: #05061a;
+  --vidro: rgba(255, 255, 255, 0.07);
+  --borda: rgba(255, 255, 255, 0.15);
+  --texto: #eeeff7;
+  --texto-suave: #a9adc8;
+  --laranja: #ffb347;
+  --lilas: #b18cff;
+  --ciano: #5ee7ff;
+  --rosa: #ff5a8a;
+  --fonte-titulo: "Poppins", sans-serif;
+  --fonte-texto: "Inter", sans-serif;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  min-height: 100vh;
+  font-family: var(--fonte-texto);
+  color: var(--texto);
+  line-height: 1.6;
+  /* Fundo de "nebulosa": dois degradês radiais coloridos sobre o azul escuro */
+  background:
+    radial-gradient(circle at 15% 20%, rgba(177, 140, 255, 0.25), transparent 40%),
+    radial-gradient(circle at 85% 80%, rgba(94, 231, 255, 0.18), transparent 45%),
+    var(--fundo);
+  background-attachment: fixed;
+}
+
+h1, h2, h3 { font-family: var(--fonte-titulo); line-height: 1.2; }
+
+a { color: var(--ciano); }
+
+/* Barra do topo de cada demonstração */
+.barra-missao {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 1rem 1.5rem;
+  font-size: 0.9rem;
+  color: var(--texto-suave);
+}
+.barra-missao a { color: var(--texto-suave); text-decoration: none; }
+.barra-missao a:hover, .barra-missao a:focus-visible { color: var(--laranja); }
+
+/* Cartão de vidro reutilizável */
+.vidro {
+  background: var(--vidro);
+  border: 1px solid var(--borda);
+  border-radius: 24px;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+/* Botão padrão das missões */
+.botao {
+  display: inline-block;
+  padding: 0.75rem 1.6rem;
+  border: 0;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--laranja), var(--rosa));
+  color: #1a0b16;
+  font: 600 1rem var(--fonte-texto);
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.botao:hover, .botao:focus-visible {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(255, 90, 138, 0.35);
+  outline: none;
+}
+.botao:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+
+/* Foco bem visível para quem navega pelo teclado */
+:focus-visible { outline: 3px solid var(--ciano); outline-offset: 3px; }
+
+/* Garante que o atributo hidden sempre esconda, mesmo com display definido no CSS */
+[hidden] { display: none !important; }
+
+/* Texto só para leitores de tela */
+.so-leitor {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,75 @@
+/* Missão 05 · estilos */
+.base {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 2rem;
+  padding: 1rem 1.5rem 3rem;
+}
+.controle {
+  width: min(400px, 100%);
+  padding: 2rem;
+  display: grid;
+  gap: 0.6rem;
+  text-align: center;
+}
+.controle input {
+  justify-self: center;
+  width: 110px;
+  padding: 0.5rem;
+  border-radius: 12px;
+  border: 1px solid var(--borda);
+  background: rgba(0, 0, 0, 0.3);
+  color: var(--texto);
+  font: inherit;
+  text-align: center;
+}
+.visor {
+  font: 800 6rem var(--fonte-titulo);
+  line-height: 1;
+  margin: 0.5rem 0;
+  font-variant-numeric: tabular-nums; /* números com a mesma largura: não "pulam" */
+}
+.visor.pulso { animation: pulso 1s ease; }
+@keyframes pulso {
+  from { transform: scale(1.25); color: var(--laranja); }
+}
+.botoes { display: flex; gap: 0.8rem; justify-content: center; flex-wrap: wrap; }
+.secundario { background: transparent; color: var(--texto); border: 1px solid var(--borda); }
+.mensagem { color: var(--texto-suave); min-height: 1.6em; }
+
+.pista {
+  position: relative;
+  width: 160px;
+  height: 420px;
+  border-bottom: 4px solid var(--texto-suave);
+}
+.foguete {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  font-size: 4.5rem;
+  /* O emoji 🚀 aponta para a diagonal: giramos -45° para ele apontar para cima */
+  transform: translateX(-50%) rotate(-45deg);
+  transition: bottom 2.5s cubic-bezier(0.55, 0, 1, 0.45); /* começa devagar e acelera */
+}
+.foguete.tremendo { animation: tremer 0.1s infinite; }
+@keyframes tremer {
+  50% { transform: translateX(calc(-50% + 2px)) rotate(-45deg); }
+}
+.foguete.decolou { bottom: 140vh; }
+
+.fumaca {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 120px;
+  height: 60px;
+  translate: -50% 0;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff9, transparent 70%);
+  opacity: 0;
+  transition: opacity 0.5s, transform 2s;
+}
+.fumaca.ativa { opacity: 1; transform: scale(2.5); }

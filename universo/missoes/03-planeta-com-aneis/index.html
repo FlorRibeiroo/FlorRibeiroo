@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<!-- MISSÃO 03 · PLANETA COM ANÉIS EM CSS
+     Foco: border-radius, degradês radiais, ::before/::after e transform.
+     Um sistema solar em miniatura feito de <div>s! -->
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Missão 03 · Planeta com Anéis</title>
+  <link rel="stylesheet" href="../comum.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="barra-missao">
+    <a href="../">← Todas as missões</a>
+    <span>Missão 03 · CSS: formas, degradês e transformações</span>
+  </header>
+
+  <main class="palco">
+    <!-- PARTE 1: um planeta com anéis -->
+    <section class="cartao-planeta vidro">
+      <h1>Saturno em CSS</h1>
+      <!-- Camadas, de trás para a frente: ::before (anel de trás), .corpo (o planeta)
+           e ::after (anel da frente). A ordem no código é a ordem da pintura! -->
+      <div class="saturno" role="img" aria-label="Desenho de Saturno com anéis">
+        <div class="corpo"></div>
+      </div>
+      <p>2 <code>&lt;div&gt;</code> + <code>::before</code> + <code>::after</code></p>
+    </section>
+
+    <!-- PARTE 2: órbitas. Cada órbita gira e "carrega" o planeta junto -->
+    <section class="cartao-planeta vidro">
+      <h2>Mini Sistema Solar</h2>
+      <div class="sistema" role="img" aria-label="Sol com três planetas girando em volta">
+        <div class="sol"></div>
+        <div class="orbita o1"><div class="planeta p1"></div></div>
+        <div class="orbita o2"><div class="planeta p2"></div></div>
+        <div class="orbita o3"><div class="planeta p3"></div></div>
+      </div>
+      <p>Órbitas giram com <code>@keyframes</code> + <code>rotate</code></p>
+    </section>
+  </main>
+</body>
+</html>

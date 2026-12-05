@@ -1,0 +1,102 @@
+/* Missão 03 · Planetas em CSS */
+.palco {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 2rem;
+  padding: 1rem 1.5rem 3rem;
+}
+.cartao-planeta {
+  width: min(420px, 100%);
+  padding: 2rem;
+  display: grid;
+  justify-items: center;
+  gap: 1.5rem;
+  text-align: center;
+}
+.cartao-planeta p { color: var(--texto-suave); font-size: 0.9rem; }
+code { color: var(--laranja); }
+
+/* ---------- PARTE 1: Saturno ---------- */
+/* .saturno é só a "caixa" que flutua; quem tem cor são o .corpo e os anéis */
+.saturno {
+  position: relative;
+  width: 150px;
+  height: 150px;
+  margin: 3rem;
+  animation: flutuar 4s ease-in-out infinite;
+}
+
+.corpo {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%; /* quadrado + 50% de arredondamento = círculo */
+  /* Faixas + degradê radial com o centro deslocado: parece luz batendo de lado */
+  background:
+    repeating-linear-gradient(170deg, transparent 0 14px, rgba(160, 110, 60, 0.25) 14px 22px),
+    radial-gradient(circle at 30% 30%, #fff3d1, #e3c98f 40%, #9c7a45 100%);
+  box-shadow: inset -20px -20px 40px rgba(0, 0, 0, 0.45); /* sombra "dentro" do planeta */
+}
+
+/* Anel: uma elipse só com borda, deitada com rotateX e girada com rotate */
+.saturno::before,
+.saturno::after {
+  content: "";            /* sem "content", o pseudo-elemento não aparece! */
+  position: absolute;
+  inset: -55px -95px;     /* maior que o planeta */
+  border-radius: 50%;
+  border: 14px solid rgba(230, 210, 160, 0.8);
+  transform: rotate(-18deg) rotateX(72deg); /* inclina o anel em 3D */
+}
+/* ::before vem ANTES do .corpo no HTML, então é pintado atrás dele (anel de trás) */
+.saturno::before { border-color: rgba(230, 210, 160, 0.45); }
+/* ::after vem DEPOIS, então fica na frente. Recortamos a metade de cima com
+   clip-path para o anel "passar por trás" do planeta */
+.saturno::after { clip-path: inset(50% 0 0 0); }
+
+@keyframes flutuar {
+  50% { transform: translateY(-12px); }
+}
+
+/* ---------- PARTE 2: Mini sistema solar ---------- */
+.sistema {
+  position: relative;
+  width: 300px;
+  height: 300px;
+  display: grid;
+  place-items: center;
+}
+/* Todos os filhos ficam empilhados no centro da grade */
+.sistema > * { grid-area: 1 / 1; }
+
+.sol {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff6c8, #ffb347 55%, #ff7a1a);
+  box-shadow: 0 0 30px #ffb347, 0 0 70px #ff7a1a88;
+}
+
+.orbita {
+  border: 1px dashed rgba(255, 255, 255, 0.2);
+  border-radius: 50%;
+  animation: girar linear infinite;
+}
+.o1 { width: 120px; height: 120px; animation-duration: 4s; }
+.o2 { width: 200px; height: 200px; animation-duration: 9s; }
+.o3 { width: 290px; height: 290px; animation-duration: 16s; }
+
+/* O planeta fica "grudado" no topo da órbita. Quando a órbita gira, ele vai junto */
+.planeta {
+  position: relative;
+  border-radius: 50%;
+  margin: 0 auto;
+  translate: 0 -50%;
+}
+.p1 { width: 14px; height: 14px; background: radial-gradient(circle at 30% 30%, #fff, #c1502e); }
+.p2 { width: 22px; height: 22px; background: radial-gradient(circle at 30% 30%, #cfe8ff, #2f6fd8); }
+.p3 { width: 30px; height: 30px; background: radial-gradient(circle at 30% 30%, #f2e6d3, #a8754f); }
+
+@keyframes girar {
+  to { transform: rotate(360deg); }
+}

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<!-- MISSÃO 05 · CONTAGEM REGRESSIVA
+     Foco: JavaScript, DOM, eventos e setInterval. -->
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Missão 05 · Contagem Regressiva</title>
+  <link rel="stylesheet" href="../comum.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="barra-missao">
+    <a href="../">← Todas as missões</a>
+    <span>Missão 05 · JavaScript: DOM, eventos e tempo</span>
+  </header>
+
+  <main class="base">
+    <section class="controle vidro">
+      <h1>Base de Lançamento</h1>
+      <label for="segundos">Contar a partir de</label>
+      <input type="number" id="segundos" min="3" max="60" value="10">
+      <!-- role="timer" + aria-live: o leitor de tela anuncia os números -->
+      <p class="visor" id="visor" role="timer" aria-live="assertive">10</p>
+      <div class="botoes">
+        <button class="botao" id="iniciar">🚀 Iniciar</button>
+        <button class="botao secundario" id="abortar" disabled>✋ Abortar</button>
+      </div>
+      <p class="mensagem" id="mensagem">Tudo pronto na plataforma.</p>
+    </section>
+
+    <!-- O foguete é feito com emoji + CSS. A classe "decolou" (posta pelo JS) faz ele subir -->
+    <div class="pista" aria-hidden="true">
+      <span class="foguete" id="foguete">🚀</span>
+      <span class="fumaca" id="fumaca"></span>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

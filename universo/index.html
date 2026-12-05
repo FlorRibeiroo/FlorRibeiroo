@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<!-- UNIVERSO DA FLOR · porta de entrada dos projetos cósmicos -->
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Projetos cósmicos de Front-End de Flor Ribeiro: Sistema Solar interativo em 3D e Missões Espaciais para aprender HTML, CSS e JavaScript.">
+  <title>Universo · Flor Ribeiro</title>
+  <link rel="stylesheet" href="missoes/comum.css">
+  <style>
+    body { overflow-x: hidden; }
+    /* Estrelas de fundo com box-shadow (a mesma técnica da Missão 02) */
+    .estrelas {
+      position: fixed; top: 0; left: 0; width: 2px; height: 2px; border-radius: 50%;
+      box-shadow: 8vw 12vh #fff, 22vw 70vh #fff, 35vw 30vh #cfe8ff, 48vw 85vh #fff, 60vw 15vh #ffe9c4,
+        72vw 55vh #fff, 85vw 25vh #cfe8ff, 93vw 80vh #fff, 15vw 45vh #fff, 55vw 50vh #fff,
+        78vw 92vh #ffe9c4, 4vw 90vh #fff, 40vw 5vh #fff, 66vw 75vh #cfe8ff, 97vw 40vh #fff;
+      animation: piscar 4s ease-in-out infinite alternate;
+    }
+    @keyframes piscar { from { opacity: 0.4; } }
+
+    .cabeca { text-align: center; padding: 3rem 1.5rem 1rem; max-width: 760px; margin: 0 auto; position: relative; }
+    .cabeca h1 { font-size: clamp(2.6rem, 8vw, 5rem); letter-spacing: -0.03em; }
+    .cabeca h1 span {
+      background: linear-gradient(90deg, var(--ciano), var(--lilas), var(--rosa), var(--laranja));
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    .cabeca p { color: var(--texto-suave); margin-top: 0.8rem; font-size: 1.05rem; }
+
+    .portais {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+      max-width: 1000px;
+      margin: 2rem auto;
+      padding: 0 1.5rem;
+    }
+    .portal {
+      position: relative;
+      padding: 2rem;
+      overflow: hidden;
+      text-decoration: none;
+      color: var(--texto);
+      display: grid;
+      align-content: start;
+      gap: 0.8rem;
+      transition: transform 0.3s, border-color 0.3s;
+    }
+    .portal:hover, .portal:focus-visible { transform: translateY(-6px); border-color: var(--laranja); }
+    .portal h2 { font-size: 1.6rem; }
+    .portal p { color: var(--texto-suave); }
+    .portal .seta { color: var(--laranja); font-weight: 600; }
+
+    /* Mini-ilustrações em CSS dentro de cada portal */
+    .ilustra { height: 170px; display: grid; place-items: center; position: relative; }
+    .sol { width: 54px; height: 54px; border-radius: 50%; background: radial-gradient(circle, #fff6c8, #ffb347 55%, #ff7a1a); box-shadow: 0 0 40px #ffb347; }
+    .orbita { position: absolute; border: 1px dashed #ffffff33; border-radius: 50%; animation: girar linear infinite; }
+    .orbita i { position: absolute; top: -7px; left: 50%; width: 14px; height: 14px; margin-left: -7px; border-radius: 50%; }
+    .o1 { width: 110px; height: 110px; animation-duration: 5s; }
+    .o1 i { background: #4f9dff; box-shadow: 0 0 10px #4f9dff; }
+    .o2 { width: 160px; height: 160px; animation-duration: 11s; }
+    .o2 i { background: #e2643d; box-shadow: 0 0 10px #e2643d; width: 10px; height: 10px; margin-left: -5px; top: -5px; }
+    @keyframes girar { to { transform: rotate(360deg); } }
+
+    .foguete { font-size: 4rem; margin-bottom: 40px; transform: rotate(-45deg); animation: voar 3s ease-in-out infinite; }
+    @keyframes voar { 50% { translate: 0 -14px; } }
+    .rastro { position: absolute; bottom: 0; display: flex; gap: 0.6rem; }
+    .rastro b { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; font-size: 0.7rem; background: #ffffff14; border: 1px solid var(--borda); }
+
+    .cultura { max-width: 760px; margin: 2rem auto 3rem; padding: 1.5rem 2rem; }
+    .cultura h2 { font-size: 1.2rem; margin-bottom: 0.5rem; }
+    .cultura p { color: var(--texto-suave); }
+    footer { text-align: center; color: var(--texto-suave); font-size: 0.85rem; padding-bottom: 2rem; }
+  </style>
+</head>
+<body>
+  <div class="estrelas" aria-hidden="true"></div>
+
+  <header class="barra-missao">
+    <a href="../">← Portfólio da Flor</a>
+    <span>Projetos cósmicos de Front-End</span>
+  </header>
+
+  <section class="cabeca">
+    <h1>Universo <span>Flor</span></h1>
+    <p>Projetos para aprender e ensinar HTML, CSS e JavaScript olhando para o céu. Tudo com código aberto e comentado em português.</p>
+  </section>
+
+  <main class="portais">
+    <a class="portal vidro" href="sistema-solar/">
+      <div class="ilustra" aria-hidden="true">
+        <div class="sol"></div>
+        <div class="orbita o1"><i></i></div>
+        <div class="orbita o2"><i></i></div>
+      </div>
+      <h2>Sistema Solar 3D</h2>
+      <p>Explore o Sol, os 8 planetas e a Lua em 3D. Clique em cada astro para ver dados, curiosidades e saberes indígenas sobre o céu. Feito com Three.js.</p>
+      <span class="seta">Explorar →</span>
+    </a>
+
+    <a class="portal vidro" href="missoes/">
+      <div class="ilustra" aria-hidden="true">
+        <span class="foguete">🚀</span>
+        <div class="rastro"><b>01</b><b>02</b><b>03</b><b>…</b><b>08</b></div>
+      </div>
+      <h2>Missões Espaciais</h2>
+      <p>8 desafios semanais, do primeiro HTML até consumir a API da NASA. Cada missão tem enunciado, passo a passo, avaliação e demonstração.</p>
+      <span class="seta">Ver missões →</span>
+    </a>
+  </main>
+
+  <section class="cultura vidro">
+    <h2>🪶 O céu também é cultura</h2>
+    <p>Muito antes dos telescópios, povos indígenas e africanos já liam o céu para plantar, pescar e contar o tempo. A constelação da Ema dos Tupi-Guarani, por exemplo, anuncia a chegada do inverno. Estes projetos trazem esses saberes junto com a ciência e o código.</p>
+  </section>
+
+  <footer>
+    <p>Feito por <a href="../">Flor Ribeiro</a>, professora de Front-End · Recife/PE 💜</p>
+  </footer>
+</body>
+</html>

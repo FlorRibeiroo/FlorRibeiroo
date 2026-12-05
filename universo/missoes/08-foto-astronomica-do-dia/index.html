@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<!-- MISSÃO 08 · FOTO ASTRONÔMICA DO DIA (API DA NASA)
+     Foco: fetch, async/await, JSON, try/catch e estados de carregamento. -->
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Missão 08 · Foto Astronômica do Dia</title>
+  <link rel="stylesheet" href="../comum.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="barra-missao">
+    <a href="../">← Todas as missões</a>
+    <span>Missão 08 · JavaScript: consumindo uma API</span>
+  </header>
+
+  <main class="apod">
+    <section class="busca vidro">
+      <h1>🔭 Foto Astronômica do Dia</h1>
+      <p>Todo dia, desde 1995, a NASA publica uma imagem do universo. Escolha uma data:</p>
+      <form id="formulario" class="linha">
+        <label class="so-leitor" for="data">Data</label>
+        <input type="date" id="data" min="1995-06-16" required>
+        <button class="botao" type="submit">Buscar</button>
+        <button class="botao secundario" type="button" id="surpresa">🎲 Surpresa</button>
+      </form>
+    </section>
+
+    <!-- aria-busy avisa que o conteúdo está carregando -->
+    <article class="resultado vidro" id="resultado" aria-live="polite" aria-busy="false">
+      <p class="estado">Escolha uma data para começar. ✨</p>
+    </article>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

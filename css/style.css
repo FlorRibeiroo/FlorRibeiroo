@@ -397,6 +397,43 @@ section p + p {
   margin: 0.5rem 0;
 }
 
+/* Cartão do "Universo Flor": ocupa a linha inteira da grade, fundo de céu
+   noturno e borda em degradê cósmico */
+.projeto-universo {
+  grid-column: 1 / -1;  /* do primeiro ao último trilho: linha inteira */
+  background:
+    radial-gradient(circle at 85% 30%, rgba(255, 179, 71, 0.35), transparent 30%),
+    radial-gradient(circle at 10% 90%, rgba(177, 140, 255, 0.35), transparent 40%),
+    #0b0c26;
+  color: #eeeff7;
+  border-top: 5px solid transparent;
+  border-image: linear-gradient(90deg, #5ee7ff, #b18cff, #ff5a8a, #ffb347) 1;
+  border-image-slice: 1 0 0 0; /* o degradê só na borda de cima */
+}
+/* Um planetinha com anel desenhado só com CSS no canto do cartão */
+.projeto-universo { position: relative; overflow: hidden; }
+.projeto-universo::after {
+  content: "";
+  position: absolute;
+  right: 12%;
+  top: 50%;
+  width: 110px;
+  height: 110px;
+  margin-top: -55px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, #fff3d1, #ffb347 45%, #b5523a);
+  box-shadow: 0 0 60px rgba(255, 179, 71, 0.5), 0 0 0 14px rgba(255, 255, 255, 0.06), 0 0 0 30px rgba(177, 140, 255, 0.08);
+  animation: flutuar-planeta 5s ease-in-out infinite;
+}
+@keyframes flutuar-planeta { 50% { transform: translateY(-10px); } }
+@media (max-width: 700px) { .projeto-universo::after { display: none; } }
+.projeto-universo .etiqueta { color: #ffb347; }
+.projeto-universo p { max-width: 60ch; }
+.projeto-universo .botao {
+  display: inline-block;
+  margin-top: 1rem;
+}
+
 .linha-do-tempo {
   list-style: none;
   border-left: 4px solid var(--amarelo);

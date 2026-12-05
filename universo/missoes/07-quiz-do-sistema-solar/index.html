@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<!-- MISSÃO 07 · QUIZ DO SISTEMA SOLAR
+     Foco: estado da aplicação, criar elementos com JS e localStorage. -->
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Missão 07 · Quiz do Sistema Solar</title>
+  <link rel="stylesheet" href="../comum.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="barra-missao">
+    <a href="../">← Todas as missões</a>
+    <span>Missão 07 · JavaScript: estado, eventos e localStorage</span>
+  </header>
+
+  <main class="quiz vidro">
+    <div class="topo-quiz">
+      <p id="progresso">Pergunta 1 de 8</p>
+      <p>⭐ <span id="pontos">0</span> · Recorde: <span id="recorde">0</span></p>
+    </div>
+    <!-- Barra de progresso: a largura é mudada pelo JavaScript -->
+    <div class="barra" aria-hidden="true"><span id="barra"></span></div>
+
+    <h1 id="pergunta">Carregando…</h1>
+    <div class="opcoes" id="opcoes"></div>
+    <p class="explicacao" id="explicacao" aria-live="polite"></p>
+    <button class="botao" id="proxima" hidden>Próxima →</button>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

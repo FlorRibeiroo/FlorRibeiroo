@@ -1,0 +1,117 @@
+/* =========================================================
+   Missão 04 · Painel da nave
+   Celular: 1 coluna. Tablet: 2 colunas. Computador: 4 colunas.
+   Quem decide é o grid-template-areas dentro de cada @media.
+   ========================================================= */
+.painel {
+  display: grid;
+  gap: 1rem;
+  padding: 0 1rem 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+  /* Celular primeiro (mobile first): tudo empilhado */
+  grid-template-areas:
+    "titulo"
+    "mapa"
+    "combustivel"
+    "velocidade"
+    "tripulacao"
+    "diario";
+}
+
+/* Cada bloco "senta" na sua área */
+.titulo      { grid-area: titulo; }
+.mapa        { grid-area: mapa; }
+.combustivel { grid-area: combustivel; }
+.velocidade  { grid-area: velocidade; }
+.tripulacao  { grid-area: tripulacao; }
+.diario      { grid-area: diario; }
+
+.painel > * { padding: 1.3rem; }
+.painel h2 { font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--texto-suave); margin-bottom: 0.8rem; }
+
+/* Tablet */
+@media (min-width: 640px) {
+  .painel {
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas:
+      "titulo      titulo"
+      "mapa        combustivel"
+      "mapa        velocidade"
+      "tripulacao  diario";
+  }
+}
+
+/* Computador */
+@media (min-width: 1000px) {
+  .painel {
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-areas:
+      "titulo      titulo      titulo      titulo"
+      "mapa        mapa        combustivel velocidade"
+      "mapa        mapa        tripulacao  tripulacao"
+      "diario      diario      tripulacao  tripulacao";
+  }
+}
+
+/* ---------- Flexbox na barra de status ---------- */
+.titulo {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+.status { list-style: none; display: flex; flex-wrap: wrap; gap: 1rem; }
+.status li { display: flex; align-items: center; gap: 0.4rem; }
+.luz { width: 10px; height: 10px; border-radius: 50%; }
+.verde { background: #3ddc84; box-shadow: 0 0 10px #3ddc84; }
+.amarela { background: #ffd166; box-shadow: 0 0 10px #ffd166; animation: alerta 1s infinite alternate; }
+@keyframes alerta { to { opacity: 0.3; } }
+
+/* ---------- Radar ---------- */
+.radar {
+  position: relative;
+  width: min(280px, 100%);
+  aspect-ratio: 1;   /* altura = largura, sempre */
+  margin: 0 auto;
+  border-radius: 50%;
+  border: 2px solid #3ddc8466;
+  /* Círculos concêntricos com repeating-radial-gradient */
+  background: repeating-radial-gradient(circle, transparent 0 34px, #3ddc8433 34px 36px), #03140c;
+  overflow: hidden;
+}
+.ponteiro {
+  position: absolute;
+  inset: 0;
+  /* conic-gradient = degradê que gira em volta do centro, como um radar */
+  background: conic-gradient(from 0deg, #3ddc8488, transparent 25%);
+  animation: varrer 3s linear infinite;
+}
+@keyframes varrer { to { transform: rotate(360deg); } }
+.alvo {
+  position: absolute;
+  top: 30%; left: 62%;
+  width: 10px; height: 10px;
+  border-radius: 50%;
+  background: var(--laranja);
+  box-shadow: 0 0 12px var(--laranja);
+}
+
+/* ---------- Números ---------- */
+.numero { font: 800 2.2rem var(--fonte-titulo); }
+.numero small { font-size: 1rem; color: var(--texto-suave); }
+meter { width: 100%; height: 22px; }
+
+/* ---------- Tripulação ---------- */
+.pessoas { list-style: none; display: grid; gap: 0.7rem; }
+.pessoas li { display: flex; align-items: center; gap: 0.8rem; }
+.avatar {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--lilas), var(--rosa));
+  font-size: 1.4rem;
+}

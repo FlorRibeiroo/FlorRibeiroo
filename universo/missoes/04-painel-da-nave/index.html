@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<!-- MISSÃO 04 · PAINEL DA NAVE
+     Foco: CSS Grid + Flexbox + responsividade (media queries).
+     Redimensione a janela e veja o painel se reorganizar! -->
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Missão 04 · Painel da Nave</title>
+  <link rel="stylesheet" href="../comum.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="barra-missao">
+    <a href="../">← Todas as missões</a>
+    <span>Missão 04 · Grid, Flexbox e responsividade</span>
+  </header>
+
+  <!-- O painel inteiro é uma grade com áreas nomeadas (grid-template-areas) -->
+  <main class="painel">
+    <header class="titulo vidro">
+      <h1>🛰️ Nave Sombrinha I</h1>
+      <!-- Flexbox: itens lado a lado, quebrando linha quando faltar espaço -->
+      <ul class="status">
+        <li><span class="luz verde"></span> Motores</li>
+        <li><span class="luz verde"></span> Oxigênio</li>
+        <li><span class="luz amarela"></span> Comunicação</li>
+      </ul>
+    </header>
+
+    <section class="mapa vidro" aria-label="Radar">
+      <h2>Radar</h2>
+      <div class="radar" role="img" aria-label="Radar procurando planetas"><span class="ponteiro"></span><span class="alvo"></span></div>
+    </section>
+
+    <section class="combustivel vidro">
+      <h2>Combustível</h2>
+      <!-- <meter> é a tag certa para medidas dentro de um intervalo -->
+      <meter min="0" max="100" low="25" high="60" optimum="100" value="72">72%</meter>
+      <p class="numero">72%</p>
+    </section>
+
+    <section class="velocidade vidro">
+      <h2>Velocidade</h2>
+      <p class="numero">28.000 <small>km/h</small></p>
+    </section>
+
+    <section class="tripulacao vidro">
+      <h2>Tripulação</h2>
+      <ul class="pessoas">
+        <li><span class="avatar">🧑🏾‍🚀</span> Comandante Luiza</li>
+        <li><span class="avatar">👩🏽‍🔬</span> Cientista Maria</li>
+        <li><span class="avatar">🧑🏿‍💻</span> Engenheiro Davi</li>
+      </ul>
+    </section>
+
+    <section class="diario vidro">
+      <h2>Diário de bordo</h2>
+      <p>Dia 42. Passamos pela Lua às 06h. A tripulação dançou frevo na gravidade zero. Ninguém conseguiu segurar a sombrinha no lugar. 🌂</p>
+    </section>
+  </main>
+</body>
+</html>

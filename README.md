@@ -27,6 +27,7 @@
 
 | Quando | O quê |
 |---|---|
+| **dez/2026** | 🪐 [Universo Flor](https://florribeiroo.github.io/FlorRibeiroo/universo/): Sistema Solar interativo em 3D (Three.js) e 8 [Missões Espaciais](universo/missoes/) de HTML, CSS e JavaScript |
 | **dez/2026** | ✨ Portfólio publicado no GitHub Pages e tutorial de 12 passos para criar o seu no VS Code ([ver tutorial](tutorial/)) |
 | **dez/2026 – jan/2027** | 🧑‍💻 Bootcamp de preparação das turmas |
 | **fev/2027** | 🌱 Início das trilhas presenciais de **Front-End** e **Inteligência Artificial** da APONTI Academy (Bolsa Futuro Digital) |

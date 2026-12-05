@@ -1,0 +1,67 @@
+/* Missão 01 · estilos do cartão */
+.palco {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 2rem;
+  padding: 1rem 1.5rem 3rem;
+}
+
+.cartao {
+  width: min(440px, 100%);
+  padding: 2rem;
+  display: grid;
+  gap: 1.2rem;
+}
+.cartao h1 { font-size: 1.8rem; }
+.subtitulo { color: var(--texto-suave); margin-top: -0.8rem; }
+
+fieldset {
+  border: 1px solid var(--borda);
+  border-radius: 16px;
+  padding: 1rem;
+  display: grid;
+  gap: 0.4rem;
+}
+legend { padding: 0 0.4rem; color: var(--laranja); font-weight: 600; }
+
+input[type="text"], input[type="number"], select {
+  width: 100%;
+  padding: 0.65rem 0.9rem;
+  border-radius: 12px;
+  border: 1px solid var(--borda);
+  background: rgba(0, 0, 0, 0.3);
+  color: var(--texto);
+  font: inherit;
+  margin-bottom: 0.5rem;
+}
+select option { color: #111; }
+
+/* :user-invalid só fica vermelho DEPOIS que a pessoa mexeu no campo */
+input:user-invalid, select:user-invalid { border-color: var(--rosa); }
+
+.opcoes { display: grid; gap: 0.4rem; }
+.opcoes label { display: flex; gap: 0.5rem; align-items: center; cursor: pointer; }
+input[type="radio"] { accent-color: var(--laranja); width: 18px; height: 18px; }
+
+/* O bilhete: um "recorte" pontilhado imitando o canhoto de um ingresso */
+.bilhete {
+  width: min(380px, 100%);
+  padding: 2rem;
+  border-radius: 24px;
+  background: linear-gradient(135deg, #2a1d5c, #4a1f4f);
+  border: 2px dashed var(--laranja);
+  animation: surgir 0.6s ease;
+}
+.bilhete[hidden] { display: none; }
+.etiqueta { color: var(--laranja); font-size: 0.8rem; letter-spacing: 0.1em; text-transform: uppercase; }
+.bilhete h2 { font-size: 1.6rem; margin: 0.3rem 0 1rem; }
+.bilhete dl { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; }
+.bilhete dt { font-size: 0.75rem; color: var(--texto-suave); }
+.bilhete dd { font-weight: 600; }
+
+@keyframes surgir {
+  from { opacity: 0; transform: translateY(20px) rotate(-3deg); }
+  to   { opacity: 1; transform: none; }
+}

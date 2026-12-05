@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<!-- =========================================================
+     SISTEMA SOLAR INTERATIVO EM 3D · Flor Ribeiro
+     Feito com HTML, CSS, JavaScript e a biblioteca Three.js.
+     Cada parte está comentada para virar aula. 💜
+     ========================================================= -->
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Sistema Solar interativo em 3D feito com Three.js por Flor Ribeiro, professora de Front-End. Clique nos planetas para descobrir curiosidades.">
+  <title>Sistema Solar 3D · Flor Ribeiro</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+
+  <!-- 1. IMPORT MAP: ensina ao navegador onde fica a biblioteca "three".
+       Os arquivos estão na pasta lib/, então a página funciona mesmo
+       se a internet do laboratório estiver ruim. -->
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "./lib/three.module.min.js",
+        "three/addons/": "./lib/"
+      }
+    }
+  </script>
+</head>
+
+<body>
+  <!-- 2. O Three.js desenha a cena 3D dentro deste canvas -->
+  <canvas id="cena" aria-label="Sistema Solar em 3D. Use a lista de astros para navegar pelo teclado."></canvas>
+
+  <!-- 3. Mensagem que aparece enquanto a cena carrega (ou se der erro) -->
+  <p class="aviso" id="aviso">Ligando os motores… 🚀</p>
+
+  <!-- 4. Topo: título e link de volta -->
+  <header class="topo">
+    <a class="voltar" href="../">← Universo</a>
+    <h1>Sistema Solar <span>3D</span></h1>
+    <p class="dica">Arraste para girar · role para aproximar · clique em um planeta</p>
+  </header>
+
+  <!-- 5. Lista de astros: funciona com mouse, toque e teclado (acessibilidade!) -->
+  <nav class="astros" aria-label="Escolha um astro">
+    <ul id="listaAstros"></ul>
+  </nav>
+
+  <!-- 6. Painel de informações: começa escondido e abre ao escolher um astro -->
+  <aside class="painel" id="painel" aria-live="polite" hidden>
+    <button class="fechar" id="fecharPainel" aria-label="Fechar informações">✕</button>
+    <p class="etiqueta" id="painelTipo"></p>
+    <h2 id="painelNome"></h2>
+    <dl class="dados" id="painelDados"></dl>
+    <h3>Você sabia?</h3>
+    <ul class="curiosidades" id="painelCuriosidades"></ul>
+  </aside>
+
+  <!-- 7. Controles da simulação -->
+  <div class="controles" role="group" aria-label="Controles da simulação">
+    <button id="botaoPausa" aria-pressed="false">⏸ Pausar</button>
+    <label>
+      Velocidade
+      <input type="range" id="velocidade" min="0" max="5" step="0.1" value="1">
+    </label>
+    <label class="caixinha">
+      <input type="checkbox" id="mostrarOrbitas" checked> Órbitas
+    </label>
+    <button id="botaoVisaoGeral">🔭 Visão geral</button>
+  </div>
+
+  <!-- 8. Etiqueta que segue o mouse quando ele passa por cima de um planeta -->
+  <div class="etiqueta-mouse" id="etiquetaMouse" hidden></div>
+
+  <!-- 9. type="module" permite usar "import" dentro do JavaScript -->
+  <script type="module" src="script.js"></script>
+</body>
+
+</html>

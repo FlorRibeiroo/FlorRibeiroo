@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<!-- MISSÃO 02 · CÉU ESTRELADO EM CSS PURO
+     Foco: box-shadow, degradês e @keyframes.
+     Não tem NENHUMA linha de JavaScript aqui! -->
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Missão 02 · Céu Estrelado</title>
+  <link rel="stylesheet" href="../comum.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Três camadas de estrelas: pequenas, médias e grandes.
+       Cada <div> tem 1px, mas o box-shadow cria dezenas de "cópias" dele! -->
+  <div class="estrelas pequenas" aria-hidden="true"></div>
+  <div class="estrelas medias" aria-hidden="true"></div>
+  <div class="estrelas grandes" aria-hidden="true"></div>
+
+  <!-- Lua crescente: um círculo com uma sombra interna que "come" parte dele -->
+  <div class="lua" aria-hidden="true"></div>
+  <!-- Brilho de nebulosa -->
+  <div class="nebulosa" aria-hidden="true"></div>
+
+  <!-- Estrelas cadentes -->
+  <span class="cadente c1" aria-hidden="true"></span>
+  <span class="cadente c2" aria-hidden="true"></span>
+  <span class="cadente c3" aria-hidden="true"></span>
+
+  <header class="barra-missao">
+    <a href="../">← Todas as missões</a>
+    <span>Missão 02 · CSS: sombras e animações</span>
+  </header>
+
+  <main class="centro">
+    <h1>Faça um pedido<span>.</span></h1>
+    <p>Este céu foi feito só com CSS: nenhuma imagem, nenhum JavaScript.</p>
+  </main>
+</body>
+</html>
