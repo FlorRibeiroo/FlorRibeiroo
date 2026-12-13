@@ -364,7 +364,7 @@ section p + p {
 .cards,
 .projetos {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); /* 3 por linha: cartões mais largos deixam o texto justificado mais bonito */
   gap: 1.5rem;
 }
 
@@ -504,4 +504,28 @@ section p + p {
   .menu.aberto {
     display: flex; /* ...e volta quando o JavaScript coloca a classe "aberto" */
   }
+}
+
+/* =========================================================
+   8. TEXTOS JUSTIFICADOS
+   Parágrafos alinhados nas duas margens, como a Flor prefere.
+   - hyphens: auto  → o navegador separa sílabas em português (lang="pt-BR")
+   - hyphenate-limit-chars → só separa palavras longas, para não ficar "picotado"
+   - text-align-last: left → a última linha não estica
+   ========================================================= */
+#sobre p,
+.hero-texto p:not(.etiqueta),
+.card p,
+.projeto p:not(.etiqueta) {
+  text-align: justify;
+  text-align-last: left;
+  hyphens: auto;
+  -webkit-hyphens: auto;
+  hyphenate-limit-chars: 9 4 4;
+}
+
+/* Cartões estreitos: separação um pouco mais flexível evita buracos entre as palavras */
+.card p,
+.projeto p:not(.etiqueta) {
+  hyphenate-limit-chars: 7 3 3;
 }

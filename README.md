@@ -27,6 +27,7 @@
 
 | Quando | O quê |
 |---|---|
+| **dez/2026** | 📜 Portfólio atualizado: **96 certificados**, coautoria no **Dossiê Newton Sucupira, vol. 2** (CEMJ/ANPG), trabalho no **CBEB 2026** (hardware para EEG vestível) e coordenação do **Hackathon Devs Criam com IA** (REC'n'Play). [Ver portfólio](https://florribeiroo.github.io/FlorRibeiroo/) · [PDF](Portfolio_Andressa_Ribeiro.pdf) |
 | **dez/2026** | 🪐 [Universo Flor](https://florribeiroo.github.io/FlorRibeiroo/universo/): Sistema Solar interativo em 3D (Three.js) e 8 [Missões Espaciais](universo/missoes/) de HTML, CSS e JavaScript |
 | **dez/2026** | ✨ Portfólio publicado no GitHub Pages e tutorial de 12 passos para criar o seu no VS Code ([ver tutorial](tutorial/)) |
 | **dez/2026 – jan/2027** | 🧑‍💻 Bootcamp de preparação das turmas |
