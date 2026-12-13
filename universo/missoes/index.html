@@ -69,6 +69,10 @@
     .links a { font-size: 0.9rem; padding: 0.5rem 1.1rem; }
     .contorno { background: transparent; color: var(--texto); border: 1px solid var(--borda); }
     footer { text-align: center; color: var(--texto-suave); font-size: 0.85rem; padding-bottom: 2rem; }
+
+    /* Textos justificados: alinhados nas duas margens; o navegador separa sílabas em
+       português (lang="pt-BR") só em palavras longas, e a última linha não estica. */
+    .conteudo > p:not(.etiqueta) { text-align: justify; text-align-last: left; hyphens: auto; -webkit-hyphens: auto; hyphenate-limit-chars: 8 3 3; }
   </style>
 </head>
 <body>

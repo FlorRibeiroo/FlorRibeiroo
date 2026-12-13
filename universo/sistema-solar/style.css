@@ -296,3 +296,16 @@ input[type="checkbox"] { accent-color: var(--destaque); }
 @media (prefers-reduced-motion: reduce) {
   .painel { animation: none; }
 }
+
+
+/* ---------- Textos justificados ----------
+   Parágrafos alinhados nas duas margens. hyphens: auto separa sílabas em
+   português (lang="pt-BR") e hyphenate-limit-chars só deixa separar palavras
+   longas; text-align-last: left impede que a última linha estique. */
+.curiosidades li {
+  text-align: justify;
+  text-align-last: left;
+  hyphens: auto;
+  -webkit-hyphens: auto;
+  hyphenate-limit-chars: 8 3 3;
+}

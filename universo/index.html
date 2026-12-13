@@ -71,6 +71,10 @@
     .cultura h2 { font-size: 1.2rem; margin-bottom: 0.5rem; }
     .cultura p { color: var(--texto-suave); }
     footer { text-align: center; color: var(--texto-suave); font-size: 0.85rem; padding-bottom: 2rem; }
+
+    /* Textos justificados: alinhados nas duas margens; o navegador separa sílabas em
+       português (lang="pt-BR") só em palavras longas, e a última linha não estica. */
+    .portal p, .cultura p { text-align: justify; text-align-last: left; hyphens: auto; -webkit-hyphens: auto; hyphenate-limit-chars: 8 3 3; }
   </style>
 </head>
 <body>
