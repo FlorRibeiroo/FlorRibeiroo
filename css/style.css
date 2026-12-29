@@ -434,6 +434,31 @@ section p + p {
   margin-top: 1rem;
 }
 
+/* Cartão da "Especiarias da Flor": linha inteira, com o rosa, o creme e o
+   amarelo da marca. O texto fica à esquerda e a flor, à direita */
+.projeto-especiarias {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: 1fr 180px;
+  gap: 2rem;
+  align-items: center;
+  background: #fff3e4;
+  color: #181b33;
+  border-top-color: #ffb000;
+}
+.projeto-especiarias .etiqueta { color: #a3123f; }
+.projeto-especiarias p { max-width: 60ch; }
+.projeto-especiarias img { width: 100%; height: auto; border-radius: 50%; }
+.projeto-especiarias .botao {
+  margin-top: 1rem;
+  background: #c2185b; /* rosa mais escuro que o da marca: o texto branco fica legível */
+  border-color: #c2185b;
+}
+@media (max-width: 700px) {
+  .projeto-especiarias { grid-template-columns: 1fr; }
+  .projeto-especiarias img { grid-row: 1; width: 120px; height: 120px; } /* a flor sobe para antes do texto */
+}
+
 .linha-do-tempo {
   list-style: none;
   border-left: 4px solid var(--amarelo);
