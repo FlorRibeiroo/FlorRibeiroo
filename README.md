@@ -27,6 +27,7 @@
 
 | Quando | O quê |
 |---|---|
+| **dez/2026** | 🌸 [Especiarias da Flor](https://florribeiroo.github.io/especiarias-da-flor/): clube de leitura e escrita e loja de papelaria impressa em 3D no Recife, com site no ar |
 | **dez/2026** | 📜 Portfólio atualizado: **96 certificados**, coautoria no **Dossiê Newton Sucupira, vol. 2** (CEMJ/ANPG), trabalho no **CBEB 2026** (hardware para EEG vestível) e coordenação do **Hackathon Devs Criam com IA** (REC'n'Play). [Ver portfólio](https://florribeiroo.github.io/FlorRibeiroo/) · [PDF](Portfolio_Andressa_Ribeiro.pdf) |
 | **dez/2026** | 🪐 [Universo Flor](https://florribeiroo.github.io/FlorRibeiroo/universo/): Sistema Solar interativo em 3D (Three.js) e 8 [Missões Espaciais](universo/missoes/) de HTML, CSS e JavaScript |
 | **dez/2026** | ✨ Portfólio publicado no GitHub Pages e tutorial de 12 passos para criar o seu no VS Code ([ver tutorial](tutorial/)) |
@@ -86,6 +87,12 @@ const flor = {
     <td width="50%" valign="top">
       <h3>💃 Frever na Terceira Idade</h3>
       Aulas de frevo para mulheres de 60 a 87 anos no COMPAZ Ibura, com foco em autoestima, memória e autonomia.
+    </td>
+  </tr>
+  <tr>
+    <td colspan="2" valign="top">
+      <h3>🌸 <a href="https://florribeiroo.github.io/especiarias-da-flor/">Especiarias da Flor</a></h3>
+      Clube de leitura e escrita e loja de papelaria impressa em 3D no Recife, com identidade pernambucana. O site tem catálogo, sacola e pedido pelo WhatsApp (<a href="https://github.com/FlorRibeiroo/especiarias-da-flor">ver código</a>).
     </td>
   </tr>
 </table>
