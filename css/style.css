@@ -49,6 +49,7 @@ body {
 
 img {
   max-width: 100%; /* a imagem nunca passa do tamanho da tela */
+  height: auto;    /* a altura acompanha a largura: a imagem não estica */
   display: block;
 }
 
@@ -384,6 +385,11 @@ section p + p {
   box-shadow: 0 12px 30px rgba(123, 92, 255, 0.25); /* brilho roxo "cósmico" */
 }
 
+/* São 4 cartões em "O que eu faço": 2 em cima e 2 embaixo, sem sobrar um sozinho */
+@media (min-width: 700px) {
+  .cards { grid-template-columns: repeat(2, 1fr); }
+}
+
 .card:nth-child(2) { border-color: var(--verde); }
 .card:nth-child(3) { border-color: var(--vermelho); }
 .card:nth-child(4) { border-color: var(--amarelo); }
@@ -426,7 +432,7 @@ section p + p {
   animation: flutuar-planeta 5s ease-in-out infinite;
 }
 @keyframes flutuar-planeta { 50% { transform: translateY(-10px); } }
-@media (max-width: 700px) { .projeto-universo::after { display: none; } }
+@media (max-width: 960px) { .projeto-universo::after { display: none; } } /* some antes de encostar no texto */
 .projeto-universo .etiqueta { color: #ffb347; }
 .projeto-universo p { max-width: 60ch; }
 .projeto-universo .botao {
